@@ -6,16 +6,18 @@
 import { useEffect, useRef, type ReactNode } from "react";
 
 export const ASSETS = {
-  logoFull: "/stack-storage/topstak-logo-fullcolor_f79f909e.svg",
-  logoWhite: "/stack-storage/topstak-logo-white_7559af88.svg",
-  iconFull: "/stack-storage/topstak-icon-fullcolor_f51390c9.svg",
-  iconWhite: "/stack-storage/topstak-icon-white_46671cbc.svg",
+  // TODO: pending real brand SVGs — drop files with these exact names into
+  // client/public/stack-storage/ and these will resolve automatically.
+  logoFull: "/stack-storage/topstak-logo-fullcolor.svg",
+  logoWhite: "/stack-storage/topstak-logo-white.svg",
+  iconWhite: "/stack-storage/topstak-icon-white.svg",
+  iconFull: "/stack-storage/topstak-icon-fullcolor.png",
   appIcon: "/stack-storage/topstak-appicon.png",
   heroEntrepreneur: "/stack-storage/hero_entrepreneur.png",
   flywheelStudent: "/stack-storage/flywheel_student.png",
   flywheelMerchant: "/stack-storage/flywheel_merchant.png",
-  trustAbstract: "/stack-storage/trust_abstract_5171f99d.png",
-  storyTeam: "/stack-storage/story_team_c03ecb11.png",
+  trustAbstract: "/stack-storage/trust_abstract.png",
+  storyTeam: "/stack-storage/story_team.png",
 };
 
 /** Scroll-reveal wrapper: adds .in-view when it enters the viewport. */

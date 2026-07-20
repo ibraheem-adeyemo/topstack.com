@@ -154,12 +154,20 @@ function vitePluginStorageProxy(): Plugin {
   return {
     name: "stack-storage-proxy",
     configureServer(server: ViteDevServer) {
-      server.middlewares.use("/stack-storage", async (req, res) => {
+      server.middlewares.use("/stack-storage", async (req, res, next) => {
         const key = req.url?.replace(/^\//, "");
         if (!key) {
           res.writeHead(400, { "Content-Type": "text/plain" });
           res.end("Missing storage key");
           return;
+        }
+
+        // Serve local files (client/public/stack-storage/*) directly instead
+        // of proxying to remote storage — only fall back to the remote proxy
+        // for assets that don't exist on disk.
+        const localPath = path.join(PROJECT_ROOT, "client", "public", "stack-storage", key);
+        if (fs.existsSync(localPath)) {
+          return next();
         }
 
         const forgeBaseUrl = (process.env.BUILT_IN_FORGE_API_URL || "").replace(/\/+$/, "");
